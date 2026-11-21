@@ -524,6 +524,7 @@ button { font: inherit; }
   background: var(--teal-900);
 }
 .article-list strong { color: var(--ink-900); }
+.article-body p a, .article-body li a { color: var(--ink-900); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .article-cta {
   margin-top: 3em;
