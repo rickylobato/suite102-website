@@ -189,7 +189,11 @@ button { font: inherit; }
 .hero-inner { position: relative; z-index: 2; max-width: 760px; }
 .hero-logo { height: 60px; width: auto; margin-bottom: 22px; }
 .hero .eyebrow { color: var(--gold-300); }
+.hero-eyebrow { line-height: 1.6; } /* h1 styled as the eyebrow line */
 .hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
   color: var(--white);
   font-size: clamp(2.6rem, 6vw, 4.4rem);
   margin-bottom: .4em;
@@ -367,6 +371,7 @@ button { font: inherit; }
 }
 .visit-info h3 { color: var(--cream-100); font-size: 1rem; margin-bottom: .3em; font-family: var(--font-body); font-weight: 600; }
 .visit-info p { color: rgba(255,255,255,.78); margin: 0; }
+.visit-info .visit-area { margin-top: 8px; font-size: .9rem; }
 .visit-info a { color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.4); }
 .visit-btn { margin-top: 8px; align-self: flex-start; }
 .visit-map {
