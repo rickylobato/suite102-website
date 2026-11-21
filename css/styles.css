@@ -277,6 +277,7 @@ button { font: inherit; }
 .price-name { color: var(--ink-900); font-weight: 500; }
 .price-amount { color: var(--teal-700); font-weight: 600; white-space: nowrap; }
 .pricing-note { font-size: .88rem; margin: 1.2em 0 0; }
+.pricing-note a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .services-cta { text-align: center; margin-top: 52px; }
 
@@ -529,6 +530,7 @@ button { font: inherit; }
   background: var(--teal-900);
 }
 .article-list strong { color: var(--ink-900); }
+.article-body .pricing-card { margin: 0 0 1.4em; }
 .article-body p a, .article-body li a { color: var(--ink-900); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .article-cta {
