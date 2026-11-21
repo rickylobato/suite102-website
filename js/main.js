@@ -51,19 +51,27 @@
     sections.forEach(function (s) { navObserver.observe(s); });
   }
 
-  // Call-to-book modal: shows on arrival to prompt a call
+  // Call-to-book modal: shows once per browser session, a few seconds in
   var modal = document.getElementById('call-modal');
   var modalClose = document.getElementById('call-modal-close');
   if (modal) {
+    var MODAL_KEY = 's102-call-modal';
     var closeModal = function () {
       modal.classList.remove('show');
       document.body.style.overflow = '';
     };
     var openModal = function () {
+      // If storage is unavailable we can't limit it to once, so never show
+      try {
+        if (sessionStorage.getItem(MODAL_KEY)) return;
+        sessionStorage.setItem(MODAL_KEY, '1');
+      } catch (err) {
+        return;
+      }
       modal.classList.add('show');
       document.body.style.overflow = 'hidden';
     };
-    setTimeout(openModal, 800);
+    setTimeout(openModal, 4000);
 
     if (modalClose) modalClose.addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) {
@@ -73,6 +81,23 @@
       if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
     });
   }
+
+  // Phone-call tracking: booking is by phone only, so tel: clicks are the
+  // key conversion. Fire-and-forget; never blocks the call itself.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (!link || typeof gtag !== 'function') return;
+    var where = 'page';
+    var section;
+    if (link.closest('#call-modal')) where = 'call_modal';
+    else if (link.classList.contains('mobile-call-fab')) where = 'mobile_fab';
+    else if (link.closest('.site-header')) where = 'header';
+    else if (link.closest('footer')) where = 'footer';
+    else if ((section = link.closest('section[id]'))) where = section.id;
+    try {
+      gtag('event', 'phone_call_click', { link_location: where, page_path: location.pathname });
+    } catch (err) { /* never block the call */ }
+  });
 
   // Reveal-on-scroll animation
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
